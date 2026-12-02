@@ -1,0 +1,31 @@
+{
+  "id": "/math-battle-6ano/",
+  "name": "MATH BATTLE 6o Ano - Curriculo Paulista",
+  "short_name": "Math 6o Ano",
+  "description": "Batalha matematica do 6o ano do Curriculo Paulista para 2 jogadores. Desenvolvido por Glauber Bosqueti.",
+  "start_url": "/math-battle-6ano/index.html",
+  "scope": "/math-battle-6ano/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "/math-battle-6ano/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/math-battle-6ano/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/math-battle-6ano/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

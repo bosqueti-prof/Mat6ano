@@ -1,0 +1,18 @@
+svg xmlns=httpwww.w3.org2000svg viewBox=0 0 512 512
+  defs
+    linearGradient id=bg6 x1=0% y1=0% x2=100% y2=100%
+      stop offset=0% stop-color=#0f172a 
+      stop offset=100% stop-color=#1e1b4b 
+    linearGradient
+    linearGradient id=border6 x1=0% y1=0% x2=100% y2=100%
+      stop offset=0% stop-color=#38bdf8 
+      stop offset=50% stop-color=#fbbf24 
+      stop offset=100% stop-color=#fb7185 
+    linearGradient
+  defs
+  rect width=512 height=512 rx=112 fill=url(#bg6) 
+  rect x=24 y=24 width=464 height=464 rx=92 fill=none stroke=url(#border6) stroke-width=14 
+  text x=256 y=245 font-family=system-ui, sans-serif font-size=165 font-weight=900 fill=#fbbf24 text-anchor=middle6ºtext
+  text x=256 y=345 font-family=system-ui, sans-serif font-size=68 font-weight=900 fill=#f8fafc letter-spacing=4 text-anchor=middleMATHtext
+  text x=256 y=410 font-family=system-ui, sans-serif font-size=44 font-weight=800 fill=#38bdf8 letter-spacing=6 text-anchor=middleBATTLEtext
+svg

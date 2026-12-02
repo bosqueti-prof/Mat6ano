@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="author" content="Glauber Bosqueti" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MATH BATTLE 6º Ano — Currículo Paulista</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="app-shell">
+
+    <!-- TELA 1: ESCOLHA DO BIMESTRE E NOMES -->
+    <section id="screen-bimester" class="screen active" aria-label="Escolha do Bimestre">
+      <header class="setup-header">
+        <div class="brand-badge">6º ANO • CURRÍCULO PAULISTA</div>
+        <h1 class="game-title">MATH <span>BATTLE</span></h1>
+        <p class="subtitle">Escolha o período letivo para iniciar a disputa</p>
+      </header>
+
+      <div class="players-name-bar">
+        <div class="name-input-group p1-accent">
+          <label for="input-p1-name">Topo (Invertido)</label>
+          <input id="input-p1-name" type="text" maxlength="14" value="JOGADOR 1" placeholder="Jogador 1" />
+        </div>
+        <div class="vs-pill">VS</div>
+        <div class="name-input-group p2-accent">
+          <label for="input-p2-name">Base (Normal)</label>
+          <input id="input-p2-name" type="text" maxlength="14" value="JOGADOR 2" placeholder="Jogador 2" />
+        </div>
+      </div>
+
+      <div id="bimester-list" class="bimester-grid" role="radiogroup" aria-label="Bimestres">
+        <button type="button" class="bim-card selected" data-bimester="1">
+          <div class="bim-top">
+            <span class="bim-tag">1º BIMESTRE</span>
+            <span class="bim-title">Números e Operações</span>
+          </div>
+          <span class="bim-desc">Sistema decimal, potências, expressões, múltiplos, divisores e primos</span>
+        </button>
+
+        <button type="button" class="bim-card" data-bimester="2">
+          <div class="bim-top">
+            <span class="bim-tag">2º BIMESTRE</span>
+            <span class="bim-title">Frações e Geometria</span>
+          </div>
+          <span class="bim-desc">Frações equivalentes, comparação, soma/subtração, polígonos e sólidos</span>
+        </button>
+
+        <button type="button" class="bim-card" data-bimester="3">
+          <div class="bim-top">
+            <span class="bim-tag">3º BIMESTRE</span>
+            <span class="bim-title">Decimais, % e Álgebra</span>
+          </div>
+          <span class="bim-desc">Números decimais, porcentagem rápida, igualdade e partilha desigual</span>
+        </button>
+
+        <button type="button" class="bim-card" data-bimester="4">
+          <div class="bim-top">
+            <span class="bim-tag">4º BIMESTRE</span>
+            <span class="bim-title">Medidas, Plano e Dados</span>
+          </div>
+          <span class="bim-desc">Perímetro, área, ângulos, conversões, plano cartesiano e probabilidade</span>
+        </button>
+
+        <button type="button" class="bim-card bim-all" data-bimester="all">
+          <div class="bim-top">
+            <span class="bim-tag tag-gold">REVISÃO GERAL</span>
+            <span class="bim-title">Ano Todo (1º ao 4º Bimestre)</span>
+          </div>
+          <span class="bim-desc">Desafio misto com todos os eixos temáticos do 6º ano</span>
+        </button>
+      </div>
+
+      <footer class="setup-footer">
+        <button id="btn-to-topics" type="button" class="btn-primary">
+          Escolher Conteúdos →
+        </button>
+        <p class="dev-credit">Desenvolvido por <strong>Glauber Bosqueti</strong></p>
+      </footer>
+    </section>
+
+    <!-- TELA 2: ASSUNTOS DO BIMESTRE, DIFICULDADE E META DE PONTOS -->
+    <section id="screen-topics" class="screen" aria-label="Assuntos e Dificuldade">
+      <header class="setup-header">
+        <div class="header-nav-row">
+          <button id="btn-back-bimester" type="button" class="btn-ghost">← Bimestre</button>
+          <span id="selected-bim-badge" class="level-pill">1º Bimestre</span>
+        </div>
+        <h2 class="section-title">Conteúdos e Nível</h2>
+      </header>
+
+      <!-- Seletor de Dificuldade -->
+      <div class="config-block">
+        <span class="config-label">Dificuldade das Questões</span>
+        <div id="difficulty-selector" class="segmented-control" role="radiogroup" aria-label="Dificuldade">
+          <button type="button" class="seg-btn" data-diff="easy">Fácil</button>
+          <button type="button" class="seg-btn active" data-diff="normal">Normal</button>
+          <button type="button" class="seg-btn" data-diff="hard">Difícil</button>
+        </div>
+      </div>
+
+      <!-- Seletor de Meta de Pontos -->
+      <div class="config-block">
+        <span class="config-label">Meta para Vencer</span>
+        <div id="target-selector" class="segmented-control" role="radiogroup" aria-label="Pontuação máxima">
+          <button type="button" class="seg-btn" data-target="5">5 pts (Rápido)</button>
+          <button type="button" class="seg-btn active" data-target="7">7 pts (Padrão)</button>
+          <button type="button" class="seg-btn" data-target="10">10 pts (Clássico)</button>
+        </div>
+      </div>
+
+      <!-- Assuntos do Bimestre -->
+      <div class="topics-header-row">
+        <span class="config-label">Assuntos na Partida</span>
+        <div class="mini-actions">
+          <button id="btn-topics-all" type="button" class="link-btn">Todos</button>
+          <span>•</span>
+          <button id="btn-topics-clear" type="button" class="link-btn">Limpar</button>
+        </div>
+      </div>
+
+      <div id="topics-grid" class="topics-grid"></div>
+
+      <p id="topics-validation-msg" class="validation-msg" role="alert">
+        Selecione pelo menos um assunto para iniciar.
+      </p>
+
+      <footer class="setup-footer">
+        <button id="btn-start-battle" type="button" class="btn-primary btn-start">
+          INICIAR BATALHA!
+        </button>
+      </footer>
+    </section>
+
+    <!-- TELA 3: ARENA DA BATALHA (SPLIT-SCREEN 180°) -->
+    <section id="screen-battle" class="screen battle-screen" aria-label="Arena de Batalha">
+
+      <!-- JOGADOR 1 — METADE SUPERIOR (INVERTIDA EM 180 GRAUS) -->
+      <article id="zone-p1" class="player-zone player-top" data-player="1">
+        <div class="feedback-overlay" id="feedback-p1" aria-hidden="true"></div>
+
+        <header class="player-hud">
+          <div class="player-identity">
+            <span class="player-dot p1-dot"></span>
+            <span id="hud-name-p1" class="player-name">JOGADOR 1</span>
+          </div>
+          <div class="score-container">
+            <div id="pips-p1" class="score-pips" aria-hidden="true"></div>
+            <div class="score-badge">
+              <span id="score-p1" class="score-value">0</span>
+              <span id="max-p1" class="score-max">/7</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="question-stage">
+          <span id="topic-tag-p1" class="topic-chip">Números</span>
+          <div id="question-p1" class="question-content"></div>
+          <span id="delta-p1" class="score-delta" aria-hidden="true">+1</span>
+        </div>
+
+        <div id="options-p1" class="options-grid" role="group" aria-label="Alternativas Jogador 1">
+          <button type="button" class="answer-btn" data-index="0"></button>
+          <button type="button" class="answer-btn" data-index="1"></button>
+          <button type="button" class="answer-btn" data-index="2"></button>
+          <button type="button" class="answer-btn" data-index="3"></button>
+        </div>
+      </article>
+
+      <!-- DIVISÓRIA CENTRAL -->
+      <div class="arena-divider">
+        <div class="divider-line"></div>
+        <button id="btn-abort-match" type="button" class="abort-btn" title="Encerrar partida" aria-label="Encerrar partida">
+          ✕
+        </button>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- JOGADOR 2 — METADE INFERIOR (ORIENTAÇÃO NORMAL) -->
+      <article id="zone-p2" class="player-zone player-bottom" data-player="2">
+        <div class="feedback-overlay" id="feedback-p2" aria-hidden="true"></div>
+
+        <header class="player-hud">
+          <div class="player-identity">
+            <span class="player-dot p2-dot"></span>
+            <span id="hud-name-p2" class="player-name">JOGADOR 2</span>
+          </div>
+          <div class="score-container">
+            <div id="pips-p2" class="score-pips" aria-hidden="true"></div>
+            <div class="score-badge">
+              <span id="score-p2" class="score-value">0</span>
+              <span id="max-p2" class="score-max">/7</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="question-stage">
+          <span id="topic-tag-p2" class="topic-chip">Números</span>
+          <div id="question-p2" class="question-content"></div>
+          <span id="delta-p2" class="score-delta" aria-hidden="true">+1</span>
+        </div>
+
+        <div id="options-p2" class="options-grid" role="group" aria-label="Alternativas Jogador 2">
+          <button type="button" class="answer-btn" data-index="0"></button>
+          <button type="button" class="answer-btn" data-index="1"></button>
+          <button type="button" class="answer-btn" data-index="2"></button>
+          <button type="button" class="answer-btn" data-index="3"></button>
+        </div>
+      </article>
+
+      <!-- CONTAGEM REGRESSIVA -->
+      <div id="countdown-overlay" class="countdown-overlay hidden" aria-hidden="true">
+        <div class="countdown-dual">
+          <span class="countdown-num rotated" id="countdown-top">3</span>
+          <span class="countdown-num" id="countdown-bottom">3</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 4: VITÓRIA -->
+    <section id="screen-victory" class="screen victory-screen" aria-label="Resultado da Partida">
+      <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+      <div class="victory-card">
+        <div class="trophy-icon" aria-hidden="true">🏆</div>
+        <span class="victory-kicker">FIM DE BATALHA • 6º ANO</span>
+        <h2 id="winner-title" class="winner-title">JOGADOR 1 VENCEU!</h2>
+        <p id="victory-subtitle" class="victory-subtitle">Alcançou a meta de pontos!</p>
+
+        <div class="final-scoreboard">
+          <div id="final-card-p1" class="final-player-box">
+            <span id="final-name-p1" class="final-p-name">JOGADOR 1</span>
+            <span id="final-score-p1" class="final-p-score">7</span>
+            <span id="final-stats-p1" class="final-p-stats">7 acertos • 0 erros</span>
+          </div>
+
+          <div class="final-vs">×</div>
+
+          <div id="final-card-p2" class="final-player-box">
+            <span id="final-name-p2" class="final-p-name">JOGADOR 2</span>
+            <span id="final-score-p2" class="final-p-score">5</span>
+            <span id="final-stats-p2" class="final-p-stats">5 acertos • 1 erro</span>
+          </div>
+        </div>
+
+        <div class="victory-actions">
+          <button id="btn-play-again" type="button" class="btn-primary">
+            ↻ Jogar Novamente
+          </button>
+          <button id="btn-open-review" type="button" class="btn-secondary btn-full btn-review">
+            📋 Ver Gabarito Comentado
+          </button>
+          <button id="btn-back-config" type="button" class="btn-secondary btn-full">
+            ⚙ Trocar Bimestre / Conteúdo
+          </button>
+        </div>
+
+        <p class="dev-credit victory-credit">Desenvolvido por <strong>Glauber Bosqueti</strong></p>
+      </div>
+    </section>
+
+    <!-- TELA 5: GABARITO COMENTADO DA PARTIDA -->
+    <section id="screen-review" class="screen review-screen" aria-label="Gabarito Comentado">
+      <header class="setup-header">
+        <div class="header-nav-row">
+          <button id="btn-close-review" type="button" class="btn-ghost">← Voltar ao Placar</button>
+          <span class="level-pill">Revisão Pedagógica</span>
+        </div>
+        <h2 class="section-title">Gabarito da Partida</h2>
+        <p class="subtitle">Questões disputadas na rodada com explicação</p>
+      </header>
+
+      <div id="review-list" class="review-list"></div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
